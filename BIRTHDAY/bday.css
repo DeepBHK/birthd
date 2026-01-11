@@ -1,0 +1,188 @@
+@import url("https://fonts.googleapis.com/css?family=Lato:300italic");
+
+/* 🌐 Reset */
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+/* 🖤 Background */
+body {
+  background: #000;
+  overflow: hidden;
+}
+
+/* 🎂 Cake */
+#cake {
+  display: block;
+  margin: -10em auto 0;
+  filter: drop-shadow(0 0 18px rgba(255,255,255,0.35));
+}
+
+/* 🕯 Candle */
+.velas {
+  background: #ffffff;
+  border-radius: 10px;
+  position: absolute;
+  top: 228px;
+  left: 50%;
+  width: 5px;
+  height: 35px;
+  transform: translate(-50%, -300px);
+  animation: candleIn 500ms 8.5s ease-out forwards;
+  z-index: 5;
+}
+
+.velas::before,
+.velas::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2.2px;
+  background: rgba(255, 0, 0, 0.4);
+}
+
+.velas::after { top: 25%; }
+.velas::before { top: 45%; }
+
+/* 🔥 Flame */
+.fuego {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 6.6px;
+  height: 18px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: flame 1s infinite;
+}
+
+@keyframes flame {
+  0%,100% {
+    background: rgba(255,220,100,0.8);
+    box-shadow: 0 0 40px rgba(255,200,100,0.7);
+  }
+  50% {
+    background: rgba(255,80,0,0.2);
+    transform: translate(-50%, -20px) scale(0.6);
+  }
+}
+
+/* 🔥 Flame off */
+.velas.off .fuego {
+  animation: none;
+  opacity: 0;
+}
+
+/* 💨 Smoke */
+.smoke {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  background: rgba(200,200,200,0.6);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translateX(-50%);
+}
+
+.velas.off .smoke {
+  animation: smokeUp 3.5s ease-out infinite;
+  opacity: 1;
+}
+
+.smoke:nth-child(6) { animation-delay: 0s; }
+.smoke:nth-child(7) { animation-delay: 0.6s; }
+.smoke:nth-child(8) { animation-delay: 1.2s; }
+
+@keyframes smokeUp {
+  0% {
+    transform: translate(-50%, 0) scale(0.6);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -65px) scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* 🎬 Candle entrance */
+@keyframes candleIn {
+  to { transform: translate(-50%, 0); }
+}
+
+/* ⏳ Countdown */
+.countdown {
+  position: fixed;
+  top: 20px;
+  width: 100%;
+  text-align: center;
+  font-family: 'Lato', sans-serif;
+  font-size: 1.2em;
+  color: #ffcc80;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px rgba(255,200,120,0.6);
+  z-index: 100;
+}
+
+/* ✨ Final glowing text */
+.final-text {
+  display: inline-block;
+  font-size: 1.7em;
+  color: #ffd27d;
+  letter-spacing: 3px;
+  animation:
+    finalReveal 2.5s ease-out forwards,
+    floatText 4s ease-in-out infinite;
+  text-shadow:
+    0 0 12px rgba(255,210,125,0.7),
+    0 0 30px rgba(255,170,60,0.5);
+}
+
+@keyframes finalReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes floatText {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* 🎉 Static text */
+.text {
+  color: #fff;
+  font-family: 'Lato', sans-serif;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ▶️ Play Music Button */
+#playMusicBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #ff9800;
+  color: #000;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  box-shadow: 0 0 15px rgba(255,152,0,0.8);
+  z-index: 200;
+}
+
+#playMusicBtn:hover {
+  background: #ffc107;
+}
